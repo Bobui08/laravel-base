@@ -1,0 +1,34 @@
+{
+    "$schema": "https://www.schemastore.org/package.json",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "docker:dev": "docker compose --env-file .env -f docker-compose.yml up --build",
+        "docker:dev:bg": "docker compose --env-file .env -f docker-compose.yml up -d --build",
+        "docker:dev:full": "concurrently \"npm run docker:dev:bg\" \"npm run dev\"",
+        "docker:prod": "docker compose --env-file .env.prod -f docker-compose.prod.yml up --build",
+        "docker:prod:bg": "docker compose --env-file .env.prod -f docker-compose.prod.yml up -d --build",
+        "docker:up": "docker compose up -d",
+        "docker:down": "docker compose down",
+        "docker:restart": "docker compose restart",
+        "docker:logs": "docker compose logs -f",
+        "docker:ps": "docker compose ps",
+        "docker:migrate": "docker compose exec app php artisan migrate",
+        "docker:seed": "docker compose exec app php artisan db:seed",
+        "docker:fresh": "docker compose exec app php artisan migrate:fresh --seed",
+        "docker:shell": "docker compose exec app sh",
+        "docker:composer": "docker compose exec app composer",
+        "docker:artisan": "docker compose exec app php artisan",
+        "docker:test": "docker compose exec app php artisan test"
+    },
+    "devDependencies": {
+        "@tailwindcss/vite": "^4.0.0",
+        "axios": "^1.11.0",
+        "concurrently": "^9.0.1",
+        "laravel-vite-plugin": "^2.0.0",
+        "tailwindcss": "^4.0.0",
+        "vite": "^7.0.7"
+    }
+}

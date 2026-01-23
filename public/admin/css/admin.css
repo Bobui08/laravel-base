@@ -1,0 +1,57 @@
+:root {
+    --admin-primary: #4e73df;
+    --admin-secondary: #858796;
+    --admin-success: #1cc88a;
+    --admin-danger: #e74a3b;
+    --admin-warning: #f6c23e;
+    --admin-info: #36b9cc;
+    --admin-sidebar-bg: #2c3e50;
+}
+
+body {
+    font-size: 0.875rem;
+}
+
+/* Sidebar Styles */
+.sidebar {
+    min-height: 100vh;
+    background: var(--admin-sidebar-bg);
+}
+
+.sidebar .nav-link {
+    color: rgba(255,255,255,0.8);
+    padding: 0.75rem 1rem;
+    transition: all 0.3s;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+    color: #fff;
+    background: rgba(255,255,255,0.1);
+}
+
+/* Card Hover Effect */
+.card {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Table Styles */
+.table-hover tbody tr {
+    transition: background-color 0.2s;
+}
+
+/* Button Styles */
+.btn {
+    border-radius: 0.25rem;
+    transition: all 0.2s;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
